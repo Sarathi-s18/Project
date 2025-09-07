@@ -1,0 +1,297 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Name — Portfolio (Alt UI)</title>
+  <meta name="description" content="Alternate high‑end personal portfolio: split layout, interactive projects, timeline, and contact modal." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E✦%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{
+      --bg:#08101a; --panel:#0f1720; --muted:#9aa4b2; --accent1:#06b6d4; --accent2:#7c3aed; --glass: rgba(255,255,255,0.03);
+      --radius:14px; --maxw:1200px; --gap:20px; --nav-w:280px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#e6eef6;background:linear-gradient(180deg,var(--bg),#04101a);-webkit-font-smoothing:antialiased}/* Layout */
+.wrap{max-width:var(--maxw);margin:28px auto;padding:18px;display:grid;grid-template-columns:var(--nav-w) 1fr;gap:var(--gap)}
+.panel{background:linear-gradient(180deg,var(--panel), rgba(255,255,255,0.02));border-radius:var(--radius);padding:18px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 40px rgba(2,6,23,0.6)}
+nav.side{position:sticky;top:28px;height:calc(100vh - 56px);display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent2),var(--accent1));font-weight:700}
+.brand h1{font-size:18px;margin:0}
+.brand p{margin:0;color:var(--muted);font-size:13px}
+
+/* Nav */
+.navlist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.navlist a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;color:var(--muted);text-decoration:none}
+.navlist a:hover{background:var(--glass);color:var(--accent1)}
+.cta-group{margin-top:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#021017;font-weight:700;border:none;cursor:pointer}
+.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+/* Main area */
+main{display:grid;grid-template-rows:auto 1fr;gap:18px}
+.hero{display:grid;grid-template-columns:1fr 420px;gap:18px}
+.hero .intro{padding:22px;border-radius:12px}
+.kicker{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(7,54,64,0.6), rgba(56,13,84,0.45));font-weight:700;color:var(--accent1);font-size:13px}
+.title{font-size:34px;margin:12px 0 6px}
+.lead{color:var(--muted);margin:0 0 12px}
+.skills-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,0.02);padding:8px 10px;border-radius:999px;color:var(--muted);font-size:13px}
+
+/* Card (right) */
+.card-small{padding:16px;border-radius:12px}
+.metrics{display:flex;gap:12px}
+.metric{flex:1;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);text-align:center}
+.metric .n{font-weight:800;font-size:20px}
+
+/* Projects grid */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.project{border-radius:12px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);cursor:pointer}
+.project img{width:100%;height:160px;object-fit:cover}
+.p-info{padding:12px}
+.p-info h3{margin:0 0 6px}
+.p-info p{margin:0;color:var(--muted);font-size:14px}
+.project .overlay{position:absolute;inset:0;background:linear-gradient(180deg, transparent, rgba(2,6,23,0.6));opacity:0;transition:opacity .18s}
+.project:hover .overlay{opacity:1}
+
+/* Timeline */
+.timeline{display:grid;gap:12px}
+.t-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02)}
+.t-year{min-width:72px;font-weight:800;color:var(--accent1)}
+.t-body h4{margin:0}
+.t-body p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:60}
+.modal.open{display:flex}
+.modal-card{width:90%;max-width:900px;background:linear-gradient(180deg,#071219, #0d1520);border:1px solid rgba(255,255,255,0.03);border-radius:12px;overflow:hidden}
+.modal-body{display:grid;grid-template-columns:1fr 360px}
+.modal-body img{width:100%;height:100%;object-fit:cover}
+.modal-side{padding:18px}
+.close{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:8px;color:var(--muted);cursor:pointer}
+
+/* Footer */
+footer{display:flex;justify-content:space-between;align-items:center;padding:10px 0;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:1100px){.hero{grid-template-columns:1fr} .projects{grid-template-columns:repeat(2,1fr)} .wrap{grid-template-columns:1fr}}
+@media (max-width:640px){.projects{grid-template-columns:1fr} .modal-body{grid-template-columns:1fr} nav.side{position:relative;height:auto}}
+
+/* Accessibility focus */
+:focus{outline:3px solid rgba(6,182,212,0.12);outline-offset:2px}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Sidebar / Navigation -->
+    <aside class="panel" aria-label="Primary navigation">
+      <nav class="side" aria-label="Sidebar">
+        <div class="brand" role="img" aria-label="Your Name logo">
+          <div class="logo">YN</div>
+          <div>
+            <h1>Your Name</h1>
+            <p>Product Engineer • Designer • Mentor</p>
+          </div>
+        </div><div class="navlist" role="navigation" aria-label="Main links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="cta-group">
+      <button class="btn" id="openContact">Hire me</button>
+      <div style="margin-top:10px">
+        <a class="btn ghost" href="/resume.pdf" download>Download CV</a>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;color:var(--muted);font-size:13px">
+      <div>Based in Chennai, India</div>
+      <div class="mt-2">Available for remote & onsite roles</div>
+    </div>
+  </nav>
+</aside>
+
+<!-- Main content -->
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="panel intro">
+      <span class="kicker">Lead Engineer</span>
+      <h2 class="title">I build delightful, high‑performant web experiences.</h2>
+      <p class="lead">I focus on systems, design, and shipping products that scale. My work spans platforms, tooling, and open-source libraries.</p>
+      <div class="skills-row mt-3">
+        <span class="chip">TypeScript</span>
+        <span class="chip">React</span>
+        <span class="chip">Design Systems</span>
+        <span class="chip">Performance</span>
+      </div>
+
+      <div style="margin-top:18px;display:flex;gap:10px">
+        <button class="btn" id="viewProjectsBtn">Explore projects</button>
+        <a class="btn ghost" href="#timeline">My story</a>
+      </div>
+    </div>
+
+    <aside class="panel card-small" aria-label="Quick stats">
+      <div class="metrics">
+        <div class="metric"><div class="n">8</div><div class="muted">Years</div></div>
+        <div class="metric"><div class="n">60+</div><div class="muted">Projects</div></div>
+        <div class="metric"><div class="n">25</div><div class="muted">Open source</div></div>
+      </div>
+
+      <div style="margin-top:16px">
+        <h4 style="margin:0 0 6px">Currently</h4>
+        <p class="muted" style="margin:0">Working on a design system and developer tooling at Acme Labs.</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="panel">
+      <h3 style="margin:0 0 12px">Selected Projects</h3>
+      <p class="lead" style="margin:0 0 12px;color:var(--muted)">Click a card to open a detailed preview with case study and links.</p>
+      <div class="projects mt-3" id="projectsGrid">
+        <article class="project" tabindex="0" data-title="Design System" data-desc="A component library with tokens, theming and accessibility." data-img="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?q=80&w=1600&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?q=80&w=1200&auto=format&fit=crop" alt="Design System screenshot">
+          <div class="overlay"></div>
+          <div class="p-info">
+            <h3>Design System</h3>
+            <p>Tokens, components, and docs.</p>
+          </div>
+        </article>
+        <article class="project" tabindex="0" data-title="Realtime Analytics" data-desc="Low-latency dashboards with streaming and aggregation." data-img="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Analytics dashboard">
+          <div class="overlay"></div>
+          <div class="p-info"><h3>Realtime Analytics</h3><p>Websocket-driven UI.</p></div>
+        </article>
+        <article class="project" tabindex="0" data-title="Mobile Habit App" data-desc="Cross-platform app to track habits, reminders and streaks." data-img="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1600&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="Mobile app screenshot">
+          <div class="overlay"></div>
+          <div class="p-info"><h3>Habit App</h3><p>React Native + Expo.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section id="timeline">
+    <div class="panel mt-3">
+      <h3 style="margin:0 0 12px">Career Timeline</h3>
+      <div class="timeline">
+        <div class="t-item"><div class="t-year">2022–Now</div><div class="t-body"><h4>Senior Engineer — Acme Inc</h4><p>Leading platform & design systems. Focus on performance and DX.</p></div></div>
+        <div class="t-item"><div class="t-year">2020–2022</div><div class="t-body"><h4>Frontend Engineer — Pixel Labs</h4><p>Built product UI, migration to modern toolchain.</p></div></div>
+        <div class="t-item"><div class="t-year">2018–2020</div><div class="t-body"><h4>Freelance</h4><p>Delivered cross-platform apps for startups.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Writing / Footer -->
+  <section id="writing">
+    <div class="panel mt-3">
+      <h3 style="margin:0 0 12px">Writing</h3>
+      <p class="muted">Occasional essays on product design, performance, and engineering culture.</p>
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+        <a class="chip" href="#">Designing Fast UIs</a>
+        <a class="chip" href="#">Accessibility as a Feature</a>
+        <a class="chip" href="#">TypeScript at Scale</a>
+      </div>
+
+      <footer style="margin-top:18px;display:flex;justify-content:space-between;align-items:center">
+        <div class="muted">© <span id="yr"></span> Your Name</div>
+        <div class="muted">Built for performance & accessibility</div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+  </div>  <!-- Project Modal -->  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-body">
+        <div><img id="modalImg" src="" alt="Project preview"></div>
+        <div class="modal-side">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3 id="modalTitle" style="margin:0">Title</h3>
+            <button class="close" id="closeModal" aria-label="Close">✕</button>
+          </div>
+          <p id="modalDesc" class="muted" style="margin-top:10px">Description</p><div style="margin-top:16px">
+        <a class="btn" href="#" id="liveLink">View live</a>
+        <a class="btn ghost" href="#" id="srcLink">Source</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>  <!-- Contact Modal (simple) -->  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" style="max-width:640px">
+      <div style="padding:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0">Get in touch</h3>
+          <button class="close" id="closeContact">✕</button>
+        </div>
+        <form action="https://formspree.io/f/your-form-id" method="POST" style="margin-top:12px;display:grid;gap:8px">
+          <input name="name" placeholder="Your name" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+          <input name="email" type="email" placeholder="Email" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+          <textarea name="message" placeholder="How can I help?" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;min-height:120px"></textarea>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px">
+            <button class="btn" type="submit">Send</button>
+            <button type="button" class="close ghost" id="cancelContact">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>  <script>
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Modal helpers
+    const modal = id=>document.getElementById(id);
+    const openModal = (m)=>{ m.classList.add('open'); m.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden' };
+    const closeModal = (m)=>{ m.classList.remove('open'); m.setAttribute('aria-hidden','true'); document.body.style.overflow='' };
+
+    // Project modal wiring
+    const projects = document.querySelectorAll('.project');
+    const pModal = modal('projectModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+
+    projects.forEach(p=>{
+      const open = ()=>{
+        modalImg.src = p.dataset.img;
+        modalTitle.textContent = p.dataset.title;
+        modalDesc.textContent = p.dataset.desc;
+        openModal(pModal);
+      };
+      p.addEventListener('click', open);
+      p.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') open(); });
+    });
+
+    document.getElementById('closeModal').addEventListener('click', ()=> closeModal(pModal));
+    pModal.addEventListener('click', (e)=>{ if(e.target === pModal) closeModal(pModal); });
+
+    // Contact modal
+    const contactModal = modal('contactModal');
+    document.getElementById('openContact').addEventListener('click', ()=> openModal(contactModal));
+    document.getElementById('closeContact').addEventListener('click', ()=> closeModal(contactModal));
+    document.getElementById('cancelContact').addEventListener('click', ()=> closeModal(contactModal));
+    contactModal.addEventListener('click', (e)=>{ if(e.target === contactModal) closeModal(contactModal); });
+
+    // Keyboard: Escape to close
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ document.querySelectorAll('.modal.open').forEach(m=>closeModal(m)); } });
+
+    // Quick project shortcut
+    document.getElementById('viewProjectsBtn').addEventListener('click', ()=>{ document.getElementById('projectsGrid').scrollIntoView({behavior:'smooth'}); });
+
+    // Respect reduced motion
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ document.documentElement.style.scrollBehavior='auto'; }
+  </script></body>
+</html>
